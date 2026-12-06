@@ -15,7 +15,7 @@
 <h1 align="center">CAS Android NFC Recorder</h1>
 
 <p align="center">
-  <strong>Turn NFC-enabled Android phones into rapid, tamper-resistant campus gate checkpoints with zero internet dependency.</strong>
+  <strong>Full 7-screen smartphone tour: rapid 13.56 MHz NFC tapping, CameraX Temporary QR, fail-closed safety locks, and local Wi-Fi Hotspot pinning.</strong>
 </p>
 
 <p align="center">
@@ -24,69 +24,92 @@
   <img alt="Status: Testing Phase (Pricing Not Final)" src="https://img.shields.io/badge/Status-Testing%20Phase%20(Pricing%20Not%20Final)-EA580C?style=for-the-badge">
 </p>
 
-> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. Source code and compiled APKs are proprietary and are not publicly distributed.
+> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. All screenshots below are rendered directly from the actual Jetpack Compose mobile UI at smartphone dimensions with synthetic sample data; source code and APKs are proprietary.
 
 ---
 
-## Built for High-Speed Queues & Roaming Officers
+## Screen-by-Screen Tour (7 Real Mobile UI Views)
 
-Lines move fastest when marshals can walk the queue with a phone in hand. **CAS Android NFC Recorder** reads standard `13.56 MHz` Mifare student IDs straight against the back of the phone, scans Temporary QR passes via CameraX, and keeps every transaction locked to the local CAS Server.
-
-| Capability Area | Operational Features |
-| :--- | :--- |
-| **Rapid 13.56 MHz NFC Capture** | Uses `NfcAdapter.enableReaderMode` for fast Mifare Classic and Ultralight card taps, updating the result card immediately for the next student in line. |
-| **CameraX Temp Digital QR & Manual Guard** | Built-in CameraX + ZXing QR scanner for senior students carrying server-issued Temporary QRs, plus the 3-Tier Manual ID Override Gate. |
-| **One-Time Cryptographic Pairing** | Pair a device in seconds by scanning the Admin's `CAS_PAIR_V2` QR or typing an 8-digit code. Device bearer tokens are sealed inside **AndroidKeyStore (AES-GCM)**. |
-| **Process-Pinned Local Wi-Fi Lock** | Binds app sockets strictly to `TRANSPORT_WIFI` so Android never stalls or drops local server traffic even when mobile data is left turned on. |
-| **Officer Scope & Biometric Gate** | Enforces `NO LOCK` (campus-wide SSC recorders) or `DEPARTMENT LOCK` (college-scoped officers), with optional biometric officer confirmation and Light/Dark themes. |
-| **Fail-Closed Disconnected Lock** | Monitors real-time SignalR `/hubs/cas` and server clock pulses; if the host stops or disconnects, scanning locks cleanly with zero unverified local buffering. |
-
----
-
-## Mobile Screen Showcase
+### Part A: Gate Scanning & Fail-Closed Protection
 
 <table>
   <thead>
     <tr>
-      <th width="25%" align="center">Scan Main (Light)</th>
-      <th width="25%" align="center">Scan Main (Dark)</th>
-      <th width="25%" align="center">Event & Dynamic Logs</th>
-      <th width="25%" align="center">Settings & Pairing</th>
+      <th width="25%" align="center">1. Scan Main (Light)</th>
+      <th width="25%" align="center">2. Scan Main (Dark)</th>
+      <th width="25%" align="center">3. Disconnected Safety Lock</th>
+      <th width="25%" align="center">4. Connection &amp; Live Feed</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td align="center" valign="top">
-        <img src="../assets/android/android-scan-light.png" alt="CAS Android Scan Main Light Mode" width="215">
+        <img src="../assets/android/01-scan-light.png" alt="CAS Android Scan Main Light Mode" width="215">
       </td>
       <td align="center" valign="top">
-        <img src="../assets/android/android-scan-dark.png" alt="CAS Android Scan Main Dark Mode" width="215">
+        <img src="../assets/android/02-scan-dark.png" alt="CAS Android Scan Main Dark Mode" width="215">
       </td>
       <td align="center" valign="top">
-        <img src="../assets/android/android-events.png" alt="CAS Android Event and Dynamic Logs" width="215">
+        <img src="../assets/android/03-safety-lock.png" alt="CAS Android Disconnected Safety Lock" width="215">
       </td>
       <td align="center" valign="top">
-        <img src="../assets/android/android-settings-pairing.png" alt="CAS Android Settings and Pairing" width="215">
+        <img src="../assets/android/04-connection-feed.png" alt="CAS Android Connection and Live Feed" width="215">
       </td>
     </tr>
     <tr>
       <td valign="top">
-        <sub>Tap 13.56 MHz IDs, launch CameraX Temp QR, or use 3-Tier Manual Guard with live server status.</sub>
+        <strong>Rapid 13.56 MHz Tap:</strong> Hold any Mifare Classic/Ultralight student ID to the back of the phone, launch CameraX Temp QR, or use the 3-Tier Manual Gate.
       </td>
       <td valign="top">
-        <sub>High-contrast dark mode designed for shaded auditoriums and evening cultural assemblies.</sub>
+        <strong>Auditorium &amp; Evening Mode:</strong> High-contrast dark theme keeps gate status and tap feedback legible during night events and dim gyms.
       </td>
       <td valign="top">
-        <sub>Inspect the active event, multi-day dynamic IN/OUT slots, grace windows, and live tap counters.</sub>
+        <strong>Fail-Closed Anti-Spoof Lock:</strong> If the server connection or clock heartbeat drops for over 10 seconds, scanning pauses immediately with one-tap Reconnect and Hotspot QR recovery.
       </td>
       <td valign="top">
-        <sub>Scan one-time pairing QR, enforce Wi-Fi Hotspot pinning, view officer scope, and test latency.</sub>
+        <strong>Live Telemetry &amp; Feed:</strong> Shows mDNS endpoint resolution, 14 ms server latency, authoritative clock sync, and filterable scans (<code>All</code>, <code>NFC Tap</code>, <code>Temp QR</code>, <code>Manual</code>).
       </td>
     </tr>
   </tbody>
 </table>
 
-*(All screenshots display synthetic test data. Screens also adapt automatically to 840dp+ tablets with a navigation rail.)*
+### Part B: Schedules, Policy Governance & Cryptographic Pairing
+
+<table>
+  <thead>
+    <tr>
+      <th width="33%" align="center">5. Event &amp; Dynamic Log Slots</th>
+      <th width="33%" align="center">6. Card Policy &amp; Roster Lookup</th>
+      <th width="33%" align="center">7. Settings, Pairing &amp; Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top">
+        <img src="../assets/android/05-events-slots.png" alt="CAS Android Event and Dynamic Logs" width="225">
+      </td>
+      <td align="center" valign="top">
+        <img src="../assets/android/06-card-policy.png" alt="CAS Android Card Policy and Lookup" width="225">
+      </td>
+      <td align="center" valign="top">
+        <img src="../assets/android/07-settings-pairing.png" alt="CAS Android Settings and Pairing" width="225">
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">
+        <strong>Single-Active-Event Lock:</strong> Displays the active multi-day event, department audience, configured IN/OUT log slots, grace windows, and live tap count synced from the server.
+      </td>
+      <td valign="top">
+        <strong>Non-Committal Verification:</strong> Let marshals tap an ID card or search a Student Number to verify <code>ID_PRESENT</code> status or lost-card alerts without logging an attendance entry.
+      </td>
+      <td valign="top">
+        <strong>Keystore Pairing &amp; Wi-Fi Pinning:</strong> Scan a one-time <code>CAS_PAIR_V2</code> QR, seal bearer tokens inside AndroidKeyStore, view <code>NO LOCK</code> / <code>DEPARTMENT LOCK</code> scope, and pin traffic to local Wi-Fi.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+*(All screenshots display synthetic test data. The UI also adapts automatically to 840dp+ tablets with a side navigation rail.)*
 
 ---
 

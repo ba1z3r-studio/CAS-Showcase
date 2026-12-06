@@ -15,7 +15,7 @@
 <h1 align="center">CAS Server Admin Panel</h1>
 
 <p align="center">
-  <strong>The central Windows host control room for campus rosters, live gate orchestration, clearance exports, and encrypted local backups.</strong>
+  <strong>Full 14-screen tour of the Windows host control room: setup, roster authority, live gate monitoring, clearance exports, and encrypted local backups.</strong>
 </p>
 
 <p align="center">
@@ -24,58 +24,85 @@
   <img alt="Status: Testing Phase (Pricing Not Final)" src="https://img.shields.io/badge/Status-Testing%20Phase%20(Pricing%20Not%20Final)-EA580C?style=for-the-badge">
 </p>
 
-> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. Source code and compiled binaries are proprietary and are not publicly distributed.
+> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. All screenshots below show the actual running WPF application window with synthetic sample data; source code and compiled installers are proprietary.
 
 ---
 
-## What the Server Admin Panel Controls
+## Screen-by-Screen Tour (14 Real Application Views)
 
-The **CAS Server Admin Panel** runs directly on the organizer's host laptop or desktop. It embeds the local Kestrel HTTP API, SignalR real-time hub, mDNS broadcaster, and PostgreSQL 16 database manager, so your event stays self-contained inside the venue.
+### 1. Guided First-Time Server Setup
+Automatically detects the local PostgreSQL 16 service and walks IT staff or SSC officers through database and network configuration in two steps.
 
-| Capability Area | Operational Features |
-| :--- | :--- |
-| **Live Recording Gate & Muster** | Manual Start/Stop gate controls (`F9` emergency stop), active recorder monitor, 15-minute arrival surge chart, department turnout breakdown, and live scan stream. |
-| **Multi-Day Event Calendar** | Configure custom `N` daily IN/OUT log slots (or 2-log / 4-log / 5-log presets), grace windows, and single-active-event locking across all paired gates. |
-| **Roster & Credential Authority** | CSV roster import with duplicate detection, physical 13.56 MHz NFC card binding (locked strictly to the Admin host), lost-card blacklisting (`LOCKED_LOST`), and Temporary Digital QR issuance. |
-| **Clearance, Excuses & Appeals** | Automated semester clearance computation (`CLEARED`, `INCOMPLETE`, `NO ATTENDANCE`), documented excuse overrides, and student appeal handling. |
-| **Verified Reports & Certificates** | One-click exports to formatted Semester Clearance `.xlsx`, PDF, and CSV, plus batch A4 PDF event certificates stamped with verifiable QR codes. |
-| **Tamper-Evident Security & Backups** | Append-only SHA-256 scan and admin audit ledger, role-based staff accounts, Windows Hello support, Windows Mobile Hotspot QR connect, optional Student Portal (`/portal`), and AES-256 encrypted `.casenc` database backups with USB mirroring. |
+![CAS Server Setup Wizard](../assets/server/01-setup-wizard.png)
 
----
+### 2. Role-Based Sign In & Windows Hello
+Protects student rosters, attendance logs, and overrides behind Argon2id credentials with optional Windows Hello verification and scoped staff roles (`SuperAdmin`, `DepartmentDean`, `EventManager`, `Auditor`).
 
-## Screen Showcase
+![CAS Server Admin Sign In](../assets/server/02-admin-login.png)
 
-### 1. Live Recording Gate & Venue Muster Dashboard
-Monitor gate status, department turnout percentages, 15-minute arrival surges, active connected recorders, and incoming scans in real time.
+### 3. Live Recording Gate & Venue Muster Dashboard
+Gives event leads full command during rush hour: manual Start/Stop (`F9`) gate controls, live inside-venue count, 6 status KPIs, department turnout percentages, 15-minute arrival surge bars, and real-time incoming scans.
 
-![CAS Server Live Recording Gate Dashboard](../assets/server/server-dashboard-dark.png)
+![CAS Server Live Dashboard Dark Mode](../assets/server/03-dashboard-dark.png)
 
-### 2. Multi-Day Attendance Calendar & Dynamic Log Slots
-Build multi-day event schedules with custom IN/OUT gates, grace periods, and live gate controls that synchronize instantly across every paired phone and laptop.
+### 4. Events & Multi-Day Schedule Management
+Organize single-day seminars or multi-day campus-wide assemblies, scope events to all students or selected departments, and lock one active event across every gate terminal.
 
-![CAS Server Attendance Calendar](../assets/server/server-calendar-dark.png)
+![CAS Server Events and Schedule](../assets/server/04-events-schedule.png)
 
-### 3. Attendance Reports, Semester Clearance & Excuse Overrides
-Track semester clearance status across events, review student appeals, record documented excuse overrides into the immutable audit ledger, and export `.xlsx`, PDF, or CSV reports.
+### 5. Attendance Calendar & Dynamic IN/OUT Slots
+Define any number of daily check-in and dismissal gates (`2-Log`, `4-Log`, `5-Log` presets or custom windows), set grace minutes, and start or stop individual slots while synced recorders follow automatically.
 
-![CAS Server Semester Clearance Reports](../assets/server/server-reports-clearance.png)
+![CAS Server Attendance Calendar](../assets/server/05-attendance-calendar.png)
 
-### 4. QR-Verified Event Certificates
-Generate landscape A4 PDF participation certificates in batch, queue email dispatches when an outbox is configured, and verify any certificate code offline via the built-in QR verifier.
+### 6. Student Roster & Authoritative 13.56 MHz Card Binding
+Import campus rosters via CSV, filter by year level or credential status, inspect records, and bind physical 13.56 MHz NFC ID cards exclusively from the Admin host so gate recorders can never silently swap student cards.
 
-![CAS Server Event Certificates](../assets/server/server-certificates-dark.png)
+![CAS Server Students and Card Binding](../assets/server/06-students-binding.png)
 
-### 5. Zero-Internet Hotspot Wi-Fi Quick Connect
-Start a local Windows Mobile Hotspot directly from the server and let gate staff connect in one scan, with optional access to the embedded local Student Portal (`/portal`).
+### 7. Temporary Digital QR Pass Issuance
+When a senior student loses or forgets a physical ID, lock the old card UID and issue an AES-256-GCM + HMAC signed Temporary QR pass with a strict expiry window, printable pass PDF, or PNG download.
+
+![CAS Server Issue Temporary QR Pass](../assets/server/07-issue-temp-qr.png)
+
+### 8. Edge Recorders, Pairing Keys & Dual-Uplink Control
+Generate one-time 8-digit codes or `CAS_PAIR_V2` pairing QRs for Android phones and Windows laptops, enforce `NO LOCK` vs. `DEPT LOCK` scopes, ping terminals, and view live IP and last-seen heartbeats.
+
+![CAS Server Recorders and Pairing](../assets/server/08-recorders-pairing.png)
+
+### 9. Attendance Reports, Semester Clearance & Excuse Overrides
+Compute `CLEARED`, `INCOMPLETE`, or `NO ATTENDANCE` across an entire semester, process student appeals or documented medical excuses into the immutable audit trail, and export formatted Excel `.xlsx`, PDF, or CSV reports.
+
+![CAS Server Semester Clearance Reports](../assets/server/09-reports-clearance.png)
+
+### 10. QR-Verified Event Certificates
+Issue batch landscape A4 PDF participation certificates to eligible attendees and verify any certificate code offline via the built-in QR code lookup.
 
 <p align="center">
-  <img src="../assets/server/server-hotspot-qr.png" alt="CAS Server Hotspot Wi-Fi Quick Connect QR" width="340">
+  <img src="../assets/server/10-certificates-qr.png" alt="CAS Server Event Certificates Dialog" width="760">
 </p>
 
-### 6. AES-256 Encrypted Backups & USB Mirroring
-Protect campus attendance records against hardware mishaps with SHA-256 verified `pg_dump` archives, optional AES-256 `.casenc` passphrase encryption, and automatic USB drive mirroring.
+### 11. Append-Only SHA-256 Audit & Scan Logs
+Inspect every accepted, late, rejected, or overridden scan with device attribution, reason codes, CSV export, and one-click SHA-256 hash chain verification for transparent student council audits.
 
-![CAS Server Backup and Recovery](../assets/server/server-backups-recovery.png)
+![CAS Server Audit and Scan Logs](../assets/server/11-audit-logs.png)
+
+### 12. AES-256 Encrypted Backups & USB Mirroring
+Create SHA-256 verified `pg_dump` or passphrase-protected `.casenc` backups and automatically mirror them to a removable USB flash drive before or after every assembly.
+
+![CAS Server Backup and Recovery](../assets/server/12-backup-recovery.png)
+
+### 13. Institution Settings, NFC Format & Staff RBAC
+Configure Ethernet/Hotspot uplink mode, test 13.56 MHz UID byte order, manage school branding and signatories, configure staff role accounts, and toggle security policies from one structured sheet.
+
+![CAS Server Settings and General Configuration](../assets/server/13-settings-branding.png)
+
+### 14. Zero-Internet Mobile Hotspot Quick Connect
+Start a built-in Windows Mobile Hotspot and display a single scannable Wi-Fi QR so paired recorders and optional local Student Portal (`/portal`) phones join with zero manual typing.
+
+<p align="center">
+  <img src="../assets/server/14-hotspot-qr.png" alt="CAS Server Hotspot Wi-Fi Quick Connect QR" width="350">
+</p>
 
 *(All screenshots display synthetic test data.)*
 

@@ -18,7 +18,7 @@
   <img alt="Model: One-Time Perpetual (v1.x)" src="https://img.shields.io/badge/Model-One--Time%20Perpetual%20(v1.x)-52525B?style=for-the-badge">
 </p>
 
-> **Testing Phase & Showcase Notice:** CAS is currently in its **Testing Phase** ahead of campus pilot validation. **Commercial pricing is not final yet** and will be announced under a one-time perpetual `v1.x` institutional license model once testing is complete. This repository is a public product showcase only: source code and compiled installers are proprietary and are not publicly distributed.
+> **Testing Phase & Showcase Notice:** CAS is currently in its **Testing Phase** ahead of campus pilot validation. **Commercial pricing is not final yet** and will be published under a one-time perpetual `v1.x` institutional license model once testing is complete. This repository is a public product showcase only: source code and compiled installers are proprietary and are not publicly distributed.
 
 ---
 
@@ -32,7 +32,7 @@ School gyms, open fields, and multi-building assemblies routinely lose mobile si
 
 ## Explore by Platform
 
-Each application in the CAS ecosystem has its own dedicated showcase page with verified screens, hardware requirements, and operational features:
+Click any platform below for a full screen-by-screen tour of the actual running software:
 
 <table>
   <thead>
@@ -47,22 +47,22 @@ Each application in the CAS ecosystem has its own dedicated showcase page with v
       <td align="center">
         <img src="assets/server/cas-server-logo.png" alt="CAS Server Admin Panel Logo" width="84"><br><br>
         <strong>Windows Host Control Room</strong><br>
-        <sub>.NET 10 WPF + Local Server + PostgreSQL 16</sub>
+        <sub>.NET 10 WPF + Local Server + PostgreSQL 16<br>14 Real Screens Documented</sub>
       </td>
       <td align="center">
         <img src="assets/laptop/cas-recorder-logo.png" alt="CAS Laptop Recorder Logo" width="84"><br><br>
         <strong>Windows Desktop Gate Station</strong><br>
-        <sub>.NET 10 WPF + USB NFC + Webcam QR</sub>
+        <sub>.NET 10 WPF + USB NFC + Webcam QR<br>5 Real Screens Documented</sub>
       </td>
       <td align="center">
         <img src="assets/laptop/cas-recorder-logo.png" alt="CAS Android NFC Recorder Logo" width="84"><br><br>
         <strong>Mobile NFC Gate Checkpoint</strong><br>
-        <sub>Kotlin + Jetpack Compose + 13.56 MHz NFC</sub>
+        <sub>Kotlin + Jetpack Compose + 13.56 MHz NFC<br>7 Real Screens Documented</sub>
       </td>
     </tr>
     <tr>
       <td valign="top">
-        Central campus host for student rosters, multi-day dynamic IN/OUT slots, live turnout charts, SHA-256 audit logs, semester clearance <code>.xlsx</code>, QR-verified PDF certificates, and encrypted backups.
+        Guided setup, role-based sign in, live venue muster dashboard, multi-day dynamic IN/OUT slots, CSV roster &amp; card binding, Temporary QR passes, semester clearance <code>.xlsx</code>, QR PDF certificates, SHA-256 audit chain, and AES-256 backups.
       </td>
       <td valign="top">
         Dedicated gate desk software supporting USB PC/SC and HID 13.56 MHz card readers, webcam Temporary QR scanning, F2 manual guard, mDNS auto-discovery, and fail-closed safety locks.
@@ -73,13 +73,13 @@ Each application in the CAS ecosystem has its own dedicated showcase page with v
     </tr>
     <tr>
       <td align="center">
-        <strong><a href="platforms/server-admin-panel.md">Explore Server Admin Panel -></a></strong>
+        <strong><a href="platforms/server-admin-panel.md">View All 14 Server Screens -></a></strong>
       </td>
       <td align="center">
-        <strong><a href="platforms/laptop-recorder.md">Explore Laptop Recorder GUI -></a></strong>
+        <strong><a href="platforms/laptop-recorder.md">View All 5 Laptop Screens -></a></strong>
       </td>
       <td align="center">
-        <strong><a href="platforms/android-nfc-recorder.md">Explore Android NFC Recorder -></a></strong>
+        <strong><a href="platforms/android-nfc-recorder.md">View All 7 Android Screens -></a></strong>
       </td>
     </tr>
   </tbody>
@@ -87,27 +87,29 @@ Each application in the CAS ecosystem has its own dedicated showcase page with v
 
 ---
 
-## 3-Platform Visual Preview
+## 3-Platform Live UI Preview
+
+Every screenshot below is captured directly from the actual application windows (no design mockups):
 
 <table>
   <tr>
-    <td align="center" width="38%">
+    <td align="center" width="39%">
       <a href="platforms/server-admin-panel.md">
-        <img src="assets/server/server-dashboard-dark.png" alt="CAS Server Admin Panel Dashboard" width="100%">
+        <img src="assets/server/03-dashboard-dark.png" alt="CAS Server Admin Panel Live Window" width="100%">
       </a><br>
-      <sub><strong>Server Admin Panel</strong> (Host Control Room)</sub>
+      <sub><strong>Server Admin Panel</strong>: Live Gate, Turnout &amp; Scan Stream</sub>
     </td>
-    <td align="center" width="38%">
+    <td align="center" width="39%">
       <a href="platforms/laptop-recorder.md">
-        <img src="assets/laptop/laptop-scan-station.png" alt="CAS Laptop Recorder Scan Station" width="100%">
+        <img src="assets/laptop/01-scan-station.png" alt="CAS Laptop Recorder Live Window" width="100%">
       </a><br>
-      <sub><strong>Laptop Recorder GUI</strong> (Desktop Gate Desk)</sub>
+      <sub><strong>Laptop Recorder GUI</strong>: USB NFC, Webcam QR &amp; F2 Desk</sub>
     </td>
-    <td align="center" width="24%">
+    <td align="center" width="22%">
       <a href="platforms/android-nfc-recorder.md">
-        <img src="assets/android/android-scan-dark.png" alt="CAS Android NFC Recorder" width="150">
+        <img src="assets/android/02-scan-dark.png" alt="CAS Android NFC Recorder Live Phone Screen" width="150">
       </a><br>
-      <sub><strong>Android NFC Recorder</strong> (Mobile Gate)</sub>
+      <sub><strong>Android NFC Recorder</strong>: Mobile 13.56 MHz Tap</sub>
     </td>
   </tr>
 </table>

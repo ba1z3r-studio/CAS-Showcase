@@ -15,7 +15,7 @@
 <h1 align="center">CAS Laptop Recorder GUI</h1>
 
 <p align="center">
-  <strong>High-throughput Windows desktop gate station with USB NFC, webcam QR scanning, and fail-closed server validation.</strong>
+  <strong>Full 5-screen tour of the Windows desktop gate station: USB 13.56 MHz NFC, webcam Temporary QR, F2 manual guard, and fail-closed server validation.</strong>
 </p>
 
 <p align="center">
@@ -24,41 +24,36 @@
   <img alt="Status: Testing Phase (Pricing Not Final)" src="https://img.shields.io/badge/Status-Testing%20Phase%20(Pricing%20Not%20Final)-EA580C?style=for-the-badge">
 </p>
 
-> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. Source code and compiled binaries are proprietary and are not publicly distributed.
+> **Testing Phase Notice:** CAS is currently in pre-release testing ahead of campus pilot validation. Commercial pricing is **not final yet**. All screenshots below show the actual running WPF application window with synthetic sample data; source code and compiled binaries are proprietary.
 
 ---
 
-## Built for Seated Check-In Desks & Main Venue Gates
+## Screen-by-Screen Tour (All 5 Desktop Gate Views)
 
-When a main auditorium or gymnasium table needs fast, continuous check-in on a larger screen, **CAS Laptop Recorder GUI** turns any Windows laptop into a locked-down gate terminal connected directly to the local CAS Server.
+### 1. Main Scan Station (USB NFC, Webcam QR & F2 Manual)
+Built for high-speed table check-in. Officers switch cleanly between **13.56 MHz NFC**, **Webcam Temp QR**, and **Manual ID (F2)** while watching the active server gate banner, live latency, recent confirmed results, and today's status counters in the bottom bar.
 
-| Capability Area | Operational Features |
-| :--- | :--- |
-| **Dual USB 13.56 MHz NFC Modes** | Works natively with **PC/SC (`winscard.dll`)** smart-card readers and **USB HID Keyboard-Wedge** readers, normalizing raw Hex or 10-digit decimal UIDs automatically. |
-| **Webcam & File Temporary QR** | Scans official `cas:v2:` Temporary Digital QR passes via any built-in or external USB webcam (DirectShow + ZXing.Net) or image file fallback. |
-| **3-Tier Manual Guard (`F2`)** | Keyboard shortcut for rapid manual Student ID entry when permitted by policy: direct entry for 1st-year/transferee students, mandatory reason logging for 2nd-year+ damaged IDs, and Temporary QR enforcement for lost/missing IDs. |
-| **Zero-Config Discovery & Pairing** | Finds the local host automatically via `_cas-server._tcp.local.` mDNS, pairs via 8-digit code or `CAS_PAIR_V2` QR, and seals device credentials inside **Windows DPAPI**. |
-| **Fail-Closed Safety Lock** | Stores zero unverified offline scan queues locally. If the SignalR link or server heartbeat drops, the station locks cleanly into `STANDBY` so unvalidated scans are never accepted silently. |
-| **Read-Only Policy Inspection** | Gate officers can verify a student's masked card UID and credential status without ever gaining permission to re-bind cards (card binding stays locked to the Server Admin Panel). |
+![CAS Laptop Recorder Main Scan Station](../assets/laptop/01-scan-station.png)
 
----
+### 2. Connection Telemetry & Live Confirmed Feed
+Monitors server endpoint health, dual LAN/Hotspot uplink mode, heartbeat latency, and streams every server-confirmed scan at the gate with instant filters for `All`, `Present`, `Late`, and `Rejected`.
 
-## Screen Showcase
+![CAS Laptop Recorder Connection and Live Feed](../assets/laptop/02-connection-feed.png)
 
-### 1. Main Scan Station (13.56 MHz NFC, Webcam QR & F2 Manual)
-Switch between USB NFC tap capture, live webcam QR scanning, and F2 manual override while watching the live server gate state and recent confirmed scans side by side.
+### 3. Synchronized Event & Dynamic Log Calendar
+Displays the active multi-day campus event schedule, IN/OUT slot windows, grace durations, live Admin gate status (`ACTIVE`, `STANDBY`, `STOPPED`), and tap counts synced directly from the host.
 
-![CAS Laptop Recorder Main Scan Station](../assets/laptop/laptop-scan-station.png)
+![CAS Laptop Recorder Event Calendar](../assets/laptop/03-event-calendar.png)
 
-### 2. Server Link, Uplink Health & Live Confirmed Feed
-Inspect active LAN/Hotspot endpoint latency, SignalR uplink state, and filter today's server-confirmed scans by `All`, `Present`, `Late`, or `Rejected`.
+### 4. Read-Only Card Policy & Student Roster Lookup
+Lets gate staff look up a Student Number or tap an NFC card to verify enrollment status, bound card mask, and `ID_PRESENT` / `NO_ID_YET` / `MISSING_ID` eligibility rules without granting permission to alter card bindings.
 
-![CAS Laptop Recorder Connection and Live Feed](../assets/laptop/laptop-connection-feed.png)
+![CAS Laptop Recorder Card Policy and Lookup](../assets/laptop/04-card-policy-lookup.png)
 
-### 3. Synchronized Event & Dynamic Log Schedule
-View the active campus event's multi-day IN/OUT slots, grace windows, tapped counts, and Admin gate status in real time without manual schedule imports.
+### 5. Settings, One-Time Pairing & Hardware Diagnostics
+Auto-discovers the local CAS Server over mDNS (`_cas-server._tcp.local.`), claims one-time pairing codes or pairing QRs via webcam/image, seals credentials with Windows DPAPI, and tests USB PC/SC readers, HID byte order, and webcams.
 
-![CAS Laptop Recorder Event Calendar](../assets/laptop/laptop-event-calendar.png)
+![CAS Laptop Recorder Settings and Diagnostics](../assets/laptop/05-settings-diagnostics.png)
 
 *(All screenshots display synthetic test data.)*
 
