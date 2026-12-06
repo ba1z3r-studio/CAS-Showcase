@@ -1,89 +1,155 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ba1z3r-logo-horizontal-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/ba1z3r-logo-horizontal-light.svg">
-    <img alt="BA1Z3R Digital Studio" src="assets/ba1z3r-logo-horizontal-light.svg" width="380">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/ba1z3r-logo-horizontal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/ba1z3r-logo-horizontal-light.svg">
+    <img alt="BA1Z3R Digital Studio" src="assets/brand/ba1z3r-logo-horizontal-light.svg" width="380">
   </picture>
 </p>
 
-<h1 align="center">CAS — College Attendance System</h1>
+<h1 align="center">CAS: College Attendance System</h1>
 
 <p align="center">
-  <strong>Offline-first, pay-once campus attendance software built for real-world operations.</strong>
+  <strong>Run multi-day campus attendance with zero internet, zero rented kiosks, and zero monthly fees.</strong>
 </p>
 
 <p align="center">
-  <img alt="Status: Pre-Release / Campus Pilot" src="https://img.shields.io/badge/Status-Pre--Release%20%2F%20Campus%20Pilot-EA580C?style=for-the-badge">
+  <img alt="Status: Testing Phase (Pricing Not Final)" src="https://img.shields.io/badge/Status-Testing%20Phase%20(Pricing%20Not%20Final)-EA580C?style=for-the-badge">
   <img alt="Architecture: 100% Offline LAN" src="https://img.shields.io/badge/Architecture-100%25%20Offline%20LAN-0A0A0A?style=for-the-badge">
-  <img alt="License: Proprietary One-Time Perpetual" src="https://img.shields.io/badge/License-Proprietary%20(One--Time%20Perpetual)-52525B?style=for-the-badge">
+  <img alt="Model: One-Time Perpetual (v1.x)" src="https://img.shields.io/badge/Model-One--Time%20Perpetual%20(v1.x)-52525B?style=for-the-badge">
 </p>
 
-> **Public Showcase Only:** This repository presents the product overview, architecture, and verified UI previews of **CAS**. Source code and compiled installers are proprietary and are **not** publicly distributed.
+> **Testing Phase & Showcase Notice:** CAS is currently in its **Testing Phase** ahead of campus pilot validation. **Commercial pricing is not final yet** and will be announced under a one-time perpetual `v1.x` institutional license model once testing is complete. This repository is a public product showcase only: source code and compiled installers are proprietary and are not publicly distributed.
 
 ---
 
-## Overview
+## Built for Real Campus Venues
 
-**CAS (College Attendance System)** is a multi-platform, zero-internet attendance platform engineered by **BA1Z3R Digital Studio** for colleges, universities, Student Councils (SSC/USG), and large campus assemblies.
+School gyms, open fields, and multi-building assemblies routinely lose mobile signal right when thousands of students arrive at the gates. Cloud attendance apps stall, and dedicated turnstile kiosks cost hundreds of thousands of pesos.
 
-Unlike cloud attendance portals that stall inside concrete campus gymnasiums and charge recurring per-student subscriptions every semester, CAS runs **100% offline on local school hardware**—and is licensed as **one-time perpetual software (`v1.x`)**.
-
----
-
-## 3-App Offline Ecosystem
-
-<p align="center">
-  <img src="assets/cas-server-logo.png" alt="CAS Server Admin Panel Logo" width="84">&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/cas-recorder-logo.png" alt="CAS Recorder Logo" width="84">
-</p>
-
-| Application | Platform | Role |
-| :--- | :--- | :--- |
-| **CAS Server Admin Panel** | Windows Desktop (WPF + Embedded Local Server + PostgreSQL) | Central campus host: roster management, multi-day events & dynamic log slots, real-time venue muster charts, SHA-256 tamper-evident audit ledger, semester clearance exports (`.xlsx` / PDF / CSV), and encrypted offline backups. |
-| **CAS Android NFC Recorder** | Android (Kotlin + Jetpack Compose) | Mobile gate checkpoint: `13.56 MHz` NFC ID tap, Camera QR fallback, 3-Tier Manual Entry Guard, and instant Hotspot Wi-Fi QR pairing. |
-| **CAS Laptop Recorder GUI** | Windows Desktop (WPF) | Desk checkpoint: USB PC/SC & HID NFC reader support, webcam QR scanning, mDNS auto-discovery, and fail-closed disconnected safety lock. |
+**CAS** runs on the Windows laptops and NFC-enabled Android phones your school or student council already owns. One host PC manages the official roster, event gates, and reports over a local router or Windows Mobile Hotspot, while gate recorders sync every tap in real time.
 
 ---
 
-## Key Capabilities
+## Explore by Platform
 
-- **Zero-Internet Campus Reliability:** Operates over a local Ethernet router or Windows Mobile Hotspot—no cloud outage can halt a campus assembly.
-- **Fast Multi-Gate Recording:** Concurrent Android NFC phones and Windows laptops sync scans in real time over local SignalR with atomic duplicate and policy validation.
-- **Tamper-Evident Audit & Clearance:** Append-only SHA-256 audit log, structured excuse/appeal overrides, and one-click semester clearance spreadsheets and reports.
-- **Privacy by Design (RA 10173 Aligned):** Student rosters and attendance records remain strictly on the institution's own machine—never uploaded to third-party cloud servers.
-- **Zero Subscription Lock-In:** Planned as a **one-time perpetual campus license (`v1.x`)** with optional hardware-locked 7-day campus pilot evaluation.
+Each application in the CAS ecosystem has its own dedicated showcase page with verified screens, hardware requirements, and operational features:
+
+<table>
+  <thead>
+    <tr>
+      <th width="33%" align="center">CAS Server Admin Panel</th>
+      <th width="33%" align="center">CAS Laptop Recorder GUI</th>
+      <th width="33%" align="center">CAS Android NFC Recorder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <img src="assets/server/cas-server-logo.png" alt="CAS Server Admin Panel Logo" width="84"><br><br>
+        <strong>Windows Host Control Room</strong><br>
+        <sub>.NET 10 WPF + Local Server + PostgreSQL 16</sub>
+      </td>
+      <td align="center">
+        <img src="assets/laptop/cas-recorder-logo.png" alt="CAS Laptop Recorder Logo" width="84"><br><br>
+        <strong>Windows Desktop Gate Station</strong><br>
+        <sub>.NET 10 WPF + USB NFC + Webcam QR</sub>
+      </td>
+      <td align="center">
+        <img src="assets/laptop/cas-recorder-logo.png" alt="CAS Android NFC Recorder Logo" width="84"><br><br>
+        <strong>Mobile NFC Gate Checkpoint</strong><br>
+        <sub>Kotlin + Jetpack Compose + 13.56 MHz NFC</sub>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">
+        Central campus host for student rosters, multi-day dynamic IN/OUT slots, live turnout charts, SHA-256 audit logs, semester clearance <code>.xlsx</code>, QR-verified PDF certificates, and encrypted backups.
+      </td>
+      <td valign="top">
+        Dedicated gate desk software supporting USB PC/SC and HID 13.56 MHz card readers, webcam Temporary QR scanning, F2 manual guard, mDNS auto-discovery, and fail-closed safety locks.
+      </td>
+      <td valign="top">
+        Turn any NFC Android phone into a rapid gate scanner. Supports phone-back 13.56 MHz taps, CameraX Temp QR, Android Keystore pairing, Wi-Fi Hotspot pinning, and department officer locks.
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong><a href="platforms/server-admin-panel.md">Explore Server Admin Panel -></a></strong>
+      </td>
+      <td align="center">
+        <strong><a href="platforms/laptop-recorder.md">Explore Laptop Recorder GUI -></a></strong>
+      </td>
+      <td align="center">
+        <strong><a href="platforms/android-nfc-recorder.md">Explore Android NFC Recorder -></a></strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
-## UI Previews
+## 3-Platform Visual Preview
 
-### Server Admin Panel — Live Recording Gate & Venue Muster (Dark Mode)
-![CAS Server Admin Panel Dashboard](assets/cas-dashboard-dark.png)
-
-### Attendance Reports & Semester Clearance (Light Mode)
-![CAS Semester Clearance Reports](assets/cas-reports-clearance.png)
-
-### Laptop Recorder Station — Server Link & Live Confirmed Feed
-![CAS Laptop Recorder Station](assets/cas-laptop-recorder.png)
-
-### Zero-Internet Hotspot Wi-Fi Quick Connect
-<p align="center">
-  <img src="assets/cas-hotspot-qr.png" alt="CAS Hotspot Wi-Fi QR Quick Connect" width="360">
-</p>
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <a href="platforms/server-admin-panel.md">
+        <img src="assets/server/server-dashboard-dark.png" alt="CAS Server Admin Panel Dashboard" width="100%">
+      </a><br>
+      <sub><strong>Server Admin Panel</strong> (Host Control Room)</sub>
+    </td>
+    <td align="center" width="38%">
+      <a href="platforms/laptop-recorder.md">
+        <img src="assets/laptop/laptop-scan-station.png" alt="CAS Laptop Recorder Scan Station" width="100%">
+      </a><br>
+      <sub><strong>Laptop Recorder GUI</strong> (Desktop Gate Desk)</sub>
+    </td>
+    <td align="center" width="24%">
+      <a href="platforms/android-nfc-recorder.md">
+        <img src="assets/android/android-scan-dark.png" alt="CAS Android NFC Recorder" width="150">
+      </a><br>
+      <sub><strong>Android NFC Recorder</strong> (Mobile Gate)</sub>
+    </td>
+  </tr>
+</table>
 
 *(All screenshots display synthetic test data.)*
 
 ---
 
-## Commercial Status & Licensing
+## Why Campuses Switch to CAS
 
-- **Current Stage:** Pre-Release — preparing for institutional **Campus Pilot** validation.
-- **Licensing Model:** **One-Time Perpetual Campus License (`v1.x`)** — pay once, own your `v1.x` deployment with zero monthly or per-student fees.
-- **Availability:** Software builds and licenses will be issued directly to institutions upon commercial release.
+| Capability | Cloud Per-Student SaaS | Proprietary Turnstiles / Kiosks | CAS (BA1Z3R Digital Studio) |
+| :--- | :--- | :--- | :--- |
+| **Offline Campus Gym Operation** | Fails without reliable internet | Local or vendor-locked | **100% offline over local LAN or Hotspot** |
+| **Hardware Needed** | Internet + laptops/phones | Specialized vendor kiosks | **Standard Windows PCs + NFC Android phones** |
+| **Billing Structure** | Recurring monthly or per-student fees | High hardware CapEx + maintenance contracts | **Planned One-Time Perpetual License (`v1.x`)** |
+| **Data Ownership (RA 10173)** | Stored on third-party cloud servers | Often vendor-managed | **Stays strictly on school-owned hardware** |
+| **Audit & Clearance Output** | Varies by portal tier | Raw tap logs only | **SHA-256 ledger, `.xlsx` clearance & QR PDFs** |
 
-### Inquiries & Campus Pilot Requests
-Interested in a campus demo, institutional pricing, or joining the upcoming **7-Day Campus Pilot**?
-- Open an inquiry in [GitHub Issues](https://github.com/ba1z3r-studio/CAS-Showcase/issues) and we will respond directly.
+---
+
+## How a Campus Event Runs
+
+```mermaid
+flowchart LR
+    A["1. Server Admin Setup\nCSV Roster & Dynamic Slots"] --> B["2. One-Time Pairing QR\nLocal Router or Hotspot"]
+    B --> C["3. Concurrent Gate Scans\nAndroid NFC + Laptop USB/QR"]
+    C --> D["4. Verified Outputs\nClearance .xlsx & QR Certificates"]
+```
+
+1. **Setup:** The host PC imports the student roster via CSV, binds 13.56 MHz NFC IDs, and defines multi-day IN/OUT log slots with grace windows.
+2. **Pair Recorders:** Gate officers scan a one-time cryptographic Pairing QR (or connect to the server's Hotspot QR) to bind each Android phone or laptop.
+3. **Run Gates Live:** The Admin opens the Recording Gate manually. Connected recorders validate every NFC tap, Temporary QR, or tiered manual ID directly against the server in real time.
+4. **Export Clearance:** Close the event to generate semester clearance `.xlsx` workbooks, process documented excuse overrides or appeals, issue QR-verifiable PDF certificates, and mirror AES-256 encrypted backups to USB.
+
+---
+
+## Testing Phase & Campus Pilot Inquiries
+
+CAS is currently in its **Testing Phase**, and **commercial pricing is not final yet**.
+
+Interested in testing CAS during your upcoming student assembly, department week, or campus pilot?
+- Open a pilot inquiry in [GitHub Issues](https://github.com/ba1z3r-studio/CAS-Showcase/issues) and share your campus size and event schedule.
 
 ---
 
